@@ -1,3 +1,4 @@
+#
 # Conditional build:
 %bcond_without	tests	# unit tests
 
@@ -12,8 +13,8 @@ Group:		Applications/Text
 Source0:	https://github.com/skvadrik/re2c/releases/download/%{version}/%{name}-%{version}.tar.xz
 # Source0-md5:	4bee1f1531980bd06cc325c174577210
 URL:		http://re2c.org/
-BuildRequires:	libstdc++-devel
-%{?with_tests:BuildRequires:	python3}
+BuildRequires:	libstdc++-devel >= 6:4.7
+%{?with_tests:BuildRequires:	python3 >= 1:3.7}
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -41,7 +42,9 @@ jakości.
 %build
 # configure.ac overrides --enable-java with test -n "$JAVA_HOME", which drops re2java
 JAVA_HOME=%{_prefix} \
-%configure
+%configure \
+	--disable-silent-rules
+
 %{__make}
 
 %if %{with tests}
@@ -59,7 +62,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc CHANGELOG NO_WARRANTY README.md examples
+%doc CHANGELOG LICENSE NO_WARRANTY README.md examples
 %attr(755,root,root) %{_bindir}/re2c
 %attr(755,root,root) %{_bindir}/re2d
 %attr(755,root,root) %{_bindir}/re2go
